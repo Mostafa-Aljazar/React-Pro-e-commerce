@@ -8,7 +8,7 @@ import {
   Flex,
 } from "@mantine/core";
 import { Heart, Search, ShoppingCart } from "lucide-react";
-import { PAGE_ROUTES } from "@/contents/routes";
+import { PAGE_ROUTES } from "@/constants/routes";
 import { cn } from "@/utils/cn";
 import { PAGES_LINKS } from "@/contents";
 import Header_Drawer from "./header-drawer";

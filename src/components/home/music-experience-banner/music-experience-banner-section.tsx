@@ -1,6 +1,6 @@
 import { Stack, Text, Button, Box, Image, Flex } from "@mantine/core";
 import { MusicCountdownTimer } from "./music-countdown-timer";
-import { Image_Wireless_Speaker } from "@/assets";
+import { Image_Wireless_Speaker } from "@/assets/home";
 
 export default function MusicExperienceBannerSection() {
   const flashSaleEnd = new Date();

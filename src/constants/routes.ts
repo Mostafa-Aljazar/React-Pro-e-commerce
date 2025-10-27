@@ -3,6 +3,9 @@ export const PAGE_ROUTES = {
     HOME: "/",
     ABOUT: "/about",
     CONTACT: "/contact",
-    SIGN_UP: "/sign-up",
+    AUTH: {
+        LOGIN: "/login",
+        SIGN_UP: "/sign-up",
+    },
     SHOP: "/shop"
 } as const;

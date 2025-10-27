@@ -3,7 +3,7 @@ import {
   Image_Gucci,
   Image_Playstation,
   Image_Woman_Wearing_Hat,
-} from "@/assets";
+} from "@/assets/home";
 import { SectionHeader } from "../../common/section-header";
 import {
   Stack,

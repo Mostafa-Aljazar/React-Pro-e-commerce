@@ -1,6 +1,6 @@
 import type { Category } from "@/@types/category.type";
-import { PAGE_ROUTES } from "./routes";
-import { Image_Hero_IPhone, Image_Item_Card } from "@/assets";
+import { PAGE_ROUTES } from "@/constants/routes";
+import { Image_Hero_IPhone, Image_Item_Card } from "@/assets/home";
 import {
   Smartphone,
   Laptop,
@@ -26,7 +26,7 @@ export const PAGES_LINKS = [
   { label: "Home", link: PAGE_ROUTES.HOME },
   { label: "Contact", link: PAGE_ROUTES.CONTACT },
   { label: "About", link: PAGE_ROUTES.ABOUT },
-  { label: "Sign Up", link: PAGE_ROUTES.SIGN_UP },
+  { label: "Sign Up", link: PAGE_ROUTES.AUTH.SIGN_UP },
 ] as const;
 
 export const FOOTER_MY_ACCOUNT = [

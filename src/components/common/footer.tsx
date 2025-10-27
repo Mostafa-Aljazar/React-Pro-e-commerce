@@ -1,4 +1,8 @@
-import { Image_App_Store, Image_Google_Play, Image_Qr_Code } from "@/assets";
+import {
+  Image_App_Store,
+  Image_Google_Play,
+  Image_Qr_Code,
+} from "@/assets/home";
 import { FOOTER_MY_ACCOUNT, FOOTER_QUICK_LINKS } from "@/contents";
 import {
   Container,
