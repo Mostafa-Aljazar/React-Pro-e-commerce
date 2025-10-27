@@ -24,7 +24,7 @@ export interface ProductCardProps {
   colors?: { color: string; active?: boolean }[];
 }
 
-export function Product_Card({
+export function ProductCard({
   name,
   price,
   originalPrice,

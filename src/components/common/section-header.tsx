@@ -4,7 +4,7 @@ interface SectionHeaderProps {
   label: string;
 }
 
-export function Section_Header({ label }: SectionHeaderProps) {
+export function SectionHeader({ label }: SectionHeaderProps) {
   return (
     <Group gap={8}>
       <Box

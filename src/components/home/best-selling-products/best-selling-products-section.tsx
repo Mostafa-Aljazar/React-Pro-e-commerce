@@ -1,9 +1,9 @@
 import { Button, Group, SimpleGrid, Stack, Title } from "@mantine/core";
-import { Section_Header } from "../../common/section-header";
-import { Product_Card } from "../../common/product-card";
+import { SectionHeader } from "../../common/section-header";
+import { ProductCard } from "../../common/product-card";
 import { BEST_SELLING_PRODUCTS } from "@/contents";
 
-export default function Best_Selling_Products_Section() {
+export default function BestSellingProductsSection() {
   const flashSaleEnd = new Date();
   flashSaleEnd.setDate(flashSaleEnd.getDate() + 3);
 
@@ -11,7 +11,7 @@ export default function Best_Selling_Products_Section() {
     <section className="mx-auto mb-2 md:mb-5 py-10 md:py-16 container">
       <Stack gap={20}>
         <Stack gap={10} mb={20}>
-          <Section_Header label="This Month" />
+          <SectionHeader label="This Month" />
 
           <Group justify="space-between" flex={1} w={"100%"}>
             <Title
@@ -43,7 +43,7 @@ export default function Best_Selling_Products_Section() {
           verticalSpacing={20}
         >
           {BEST_SELLING_PRODUCTS.map((product, i) => (
-            <Product_Card key={i} {...product} />
+            <ProductCard key={i} {...product} />
           ))}
         </SimpleGrid>
       </Stack>

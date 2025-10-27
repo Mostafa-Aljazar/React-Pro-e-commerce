@@ -6,7 +6,7 @@ interface CategoryCardProps {
   label: string;
 }
 
-export function Category_Card({ icon, label }: CategoryCardProps) {
+export function CategoryCard({ icon, label }: CategoryCardProps) {
   return (
     <Button
       variant="subtle"

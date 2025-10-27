@@ -5,7 +5,7 @@ import { Apple, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import Autoplay from "embla-carousel-autoplay";
 
-export default function Hero_Carousel() {
+export default function HeroCarousel() {
   const slides = HERO_SLIDES_DATA.map((item, index) => (
     <Carousel.Slide key={index} className="!bg-black">
       <Flex

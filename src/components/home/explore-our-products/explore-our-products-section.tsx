@@ -1,15 +1,15 @@
 import { Button, Group, SimpleGrid, Stack, Title } from "@mantine/core";
-import { Section_Header } from "../../common/section-header";
-import { Product_Card } from "../../common/product-card";
+import { SectionHeader } from "../../common/section-header";
+import { ProductCard } from "../../common/product-card";
 import type { EmblaCarouselType } from "embla-carousel";
 import { useRef } from "react";
 import { Carousel } from "@mantine/carousel";
 import { chunkArray } from "@/utils/chunkArray";
-import { Carousel_Controls } from "@/components/common/carousel-controls";
-import { Carousel_Section } from "@/components/common/carousel-section";
+import { CarouselControls } from "@/components/common/carousel-controls";
+import { CarouselSection } from "@/components/common/carousel-section";
 import { EXPLORE_OUR_PRODUCTS_DATA } from "@/contents";
 
-export default function Explore_Our_Products_Section() {
+export default function ExploreOurProductsSection() {
   const flashSaleEnd = new Date();
   flashSaleEnd.setDate(flashSaleEnd.getDate() + 3);
 
@@ -21,7 +21,7 @@ export default function Explore_Our_Products_Section() {
     <section className="mx-auto mb-0 md:mb-5 md:py-16 pt-10 pb-5 container">
       <Stack gap={20}>
         <Stack gap={10} mb={20}>
-          <Section_Header label="Our Products" />
+          <SectionHeader label="Our Products" />
           <Group justify="space-between" flex={1} w={"100%"}>
             <Title
               order={2}
@@ -31,11 +31,11 @@ export default function Explore_Our_Products_Section() {
             >
               Explore Our Products
             </Title>
-            <Carousel_Controls emblaRef={exploreOurProductsEmblaRef} />
+            <CarouselControls emblaRef={exploreOurProductsEmblaRef} />
           </Group>
         </Stack>
 
-        <Carousel_Section
+        <CarouselSection
           emblaRef={exploreOurProductsEmblaRef}
           slides={slides}
           slideSize={{ base: "100%" }}
@@ -48,7 +48,7 @@ export default function Explore_Our_Products_Section() {
                 verticalSpacing={20}
               >
                 {productsChunk.map((product, j) => (
-                  <Product_Card key={j} {...product} />
+                  <ProductCard key={j} {...product} />
                 ))}
               </SimpleGrid>
             </Carousel.Slide>

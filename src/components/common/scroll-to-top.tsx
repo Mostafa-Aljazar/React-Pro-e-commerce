@@ -2,7 +2,7 @@ import { useWindowScroll } from "@mantine/hooks";
 import { Affix, ActionIcon, Transition } from "@mantine/core";
 import { ArrowUp } from "lucide-react";
 
-export default function Scroll_To_Top() {
+export default function ScrollToTop() {
   const [scroll, scrollTo] = useWindowScroll();
 
   return (

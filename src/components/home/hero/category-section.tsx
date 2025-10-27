@@ -3,7 +3,7 @@ import { CircleChevronRight } from "lucide-react";
 import { useState } from "react";
 import Category_List from "./category-list";
 
-export default function Category_Section() {
+export default function CategorySection() {
   const [opened, setOpened] = useState(false);
 
   return (

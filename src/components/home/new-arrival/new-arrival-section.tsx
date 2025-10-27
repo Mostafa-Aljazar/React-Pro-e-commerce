@@ -4,7 +4,7 @@ import {
   Image_Playstation,
   Image_Woman_Wearing_Hat,
 } from "@/assets";
-import { Section_Header } from "../../common/section-header";
+import { SectionHeader } from "../../common/section-header";
 import {
   Stack,
   Text,
@@ -15,11 +15,11 @@ import {
   Title,
 } from "@mantine/core";
 
-export default function New_Arrival_Section() {
+export default function NewArrivalSection() {
   return (
     <section className="mx-auto mb-2 md:mb-5 py-10 md:py-16 container">
       <Stack gap={10} mb={20}>
-        <Section_Header label="Featured" />
+        <SectionHeader label="Featured" />
 
         <Title
           order={2}

@@ -12,7 +12,7 @@ interface CountdownTimerProps {
   targetDate: Date;
 }
 
-export function Music_Countdown_Timer({ targetDate }: CountdownTimerProps) {
+export function MusicCountdownTimer({ targetDate }: CountdownTimerProps) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     days: 0,
     hours: 0,

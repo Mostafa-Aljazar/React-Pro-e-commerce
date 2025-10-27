@@ -3,7 +3,7 @@ import Category_List from "./category-list";
 import Hero_Carousel from "./hero-carousel";
 import Category_Section from "./category-section";
 
-export default function Hero_Section() {
+export default function HeroSection() {
   return (
     <section>
       <Box className="grid grid-cols-1 md:!grid-cols-[260px_1fr] !mx-auto max-w-full">

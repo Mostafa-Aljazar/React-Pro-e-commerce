@@ -3,7 +3,7 @@ import { Popover, Button, Stack } from "@mantine/core";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/utils/cn";
 
-export default function Language_Switcher() {
+export default function LanguageSwitcher() {
   const [opened, setOpened] = useState(false);
   const [language, setLanguage] = useState("English");
 

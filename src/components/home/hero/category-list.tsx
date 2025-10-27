@@ -2,7 +2,7 @@ import { HERO_CATEGORIES } from "@/contents";
 import { Accordion, Text } from "@mantine/core";
 import { useState } from "react";
 
-export default function Category_List() {
+export default function CategoryList() {
   const [active, setActive] = useState<string | null>(null);
 
   return (

@@ -12,7 +12,7 @@ interface Carousel_Section_Props<T> {
   slideGap?: { base: number; md?: number; lg?: number };
 }
 
-export function Carousel_Section<T>({
+export function CarouselSection<T>({
   emblaRef,
   slides,
   renderItem,
