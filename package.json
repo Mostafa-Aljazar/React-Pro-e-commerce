@@ -13,6 +13,7 @@
     "@mantine/carousel": "^8.3.3",
     "@mantine/core": "^8.3.3",
     "@mantine/hooks": "^8.3.3",
+    "@mantine/notifications": "^8.3.6",
     "classnames": "^2.5.1",
     "clsx": "^2.1.1",
     "embla-carousel": "^8.5.2",

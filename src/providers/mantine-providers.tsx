@@ -8,6 +8,8 @@ import {
 import type { ReactNode } from "react";
 import "@mantine/core/styles.css";
 import "@mantine/carousel/styles.css";
+import "@mantine/notifications/styles.css";
+import { Notifications } from "@mantine/notifications";
 
 const primary: MantineColorsTuple = [
   "#fafafa",
@@ -237,7 +239,10 @@ interface Props {
 export default function Mantine_Provider({ children }: Props) {
   return (
     <DirectionProvider detectDirection>
-      <MantineProvider theme={theme}>{children}</MantineProvider>
+      <MantineProvider theme={theme}>
+        <Notifications />
+        {children}
+      </MantineProvider>
     </DirectionProvider>
   );
 }
