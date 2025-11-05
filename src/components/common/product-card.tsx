@@ -1,3 +1,4 @@
+import type { Product } from "@/@types/product.type";
 import { cn } from "@/utils/cn";
 import {
   Card,
@@ -13,28 +14,13 @@ import {
 import { Eye, Heart } from "lucide-react";
 
 export interface ProductCardProps {
-  name: string;
-  price: number;
-  originalPrice?: number;
-  rating: number;
-  reviews: number;
-  image: string;
-  discount?: number;
-  isNew?: boolean;
-  colors?: { color: string; active?: boolean }[];
+  product: Product;
 }
 
-export function ProductCard({
-  name,
-  price,
-  originalPrice,
-  rating,
-  reviews,
-  image,
-  discount,
-  isNew,
-  colors,
-}: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
+  const isNew = product.reviews.length === 0;
+  const discount = product.discountPercentage;
+
   return (
     <Card
       shadow="xs"
@@ -45,8 +31,8 @@ export function ProductCard({
     >
       <Box pos="relative" mb={0} className="!bg-gray-100">
         <Image
-          src={image}
-          alt={name}
+          src={product.thumbnail}
+          alt={product.title}
           fit="contain"
           className="p-10 aspect-square group-hover:scale-105 transition-transform"
         />
@@ -54,21 +40,16 @@ export function ProductCard({
         {/* Discount or New badges */}
         {(discount || isNew) && (
           <Group gap="xs" pos="absolute" top={8} left={8}>
-            {discount && (
-              <Badge
-                c={"white"}
-                size="lg"
-                radius={"xs"}
-                className="!bg-red-dark"
-              >
+            {discount > 0 && (
+              <Badge c="white" size="lg" radius="xs" className="!bg-red-dark">
                 -{discount}%
               </Badge>
             )}
             {isNew && (
               <Badge
+                c="white"
                 size="lg"
-                radius={"xs"}
-                c={"white"}
+                radius="xs"
                 className="!bg-green-light"
               >
                 NEW
@@ -82,7 +63,7 @@ export function ProductCard({
           <ActionIcon
             variant="filled"
             radius="100%"
-            bg={"white"}
+            bg="white"
             className="!text-black hover:!text-red-500 transition-colors"
           >
             <Heart size={18} />
@@ -90,7 +71,7 @@ export function ProductCard({
           <ActionIcon
             variant="filled"
             radius="100%"
-            bg={"white"}
+            bg="white"
             className="!text-black hover:!text-red-500 transition-colors"
           >
             <Eye size={18} />
@@ -101,7 +82,6 @@ export function ProductCard({
         <Button
           fullWidth
           radius={0}
-          // color="dark"
           size="sm"
           pos="absolute"
           bottom={-5}
@@ -114,22 +94,22 @@ export function ProductCard({
       </Box>
 
       {/* Product info */}
-      <Stack gap={4} p={"md"}>
+      <Stack gap={4} p="md">
         <Text
           fw={{ base: 600, md: 700 }}
           lh={1.2}
           fz={{ base: "sm", md: "md" }}
         >
-          {name}
+          {product.title}
         </Text>
 
         <Group gap="xs">
           <Text fw={600} c="red" fz={{ base: "sm", md: "md" }}>
-            ${price}
+            ${product.price.toFixed(2)}
           </Text>
-          {originalPrice && (
+          {discount > 0 && (
             <Text td="line-through" c="dimmed" fz={{ base: "sm", md: "md" }}>
-              ${originalPrice}
+              ${(product.price + (product.price * discount) / 100).toFixed(2)}
             </Text>
           )}
         </Group>
@@ -137,32 +117,20 @@ export function ProductCard({
         <Group gap={4}>
           <Group gap={2}>
             {[...Array(5)].map((_, i) => (
-              <Text key={i} fz="sm" c={i < rating ? "yellow" : "gray"} lh={1}>
+              <Text
+                key={i}
+                fz="sm"
+                c={i < Math.round(product.rating) ? "yellow" : "gray"}
+                lh={1}
+              >
                 ★
               </Text>
             ))}
           </Group>
-          <Text fz="sm" fw={"bold"} c="dimmed">
-            ({reviews})
+          <Text fz="sm" fw="bold" c="dimmed">
+            ({product.reviews.length})
           </Text>
         </Group>
-
-        {colors && (
-          <Group gap={5}>
-            {colors.map((item, i) => (
-              <Box
-                key={i}
-                h={20}
-                w={20}
-                bg={item.color}
-                className={cn(
-                  "rounded-full",
-                  item.active && "border-2 border-gray-800"
-                )}
-              />
-            ))}
-          </Group>
-        )}
       </Stack>
     </Card>
   );

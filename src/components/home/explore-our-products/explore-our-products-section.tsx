@@ -2,12 +2,14 @@ import { Button, Group, SimpleGrid, Stack, Title } from "@mantine/core";
 import { SectionHeader } from "../../common/section-header";
 import { ProductCard } from "../../common/product-card";
 import type { EmblaCarouselType } from "embla-carousel";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Carousel } from "@mantine/carousel";
 import { chunkArray } from "@/utils/chunkArray";
 import { CarouselControls } from "@/components/common/carousel-controls";
 import { CarouselSection } from "@/components/common/carousel-section";
-import { EXPLORE_OUR_PRODUCTS_DATA } from "@/contents";
+import type { Product } from "@/@types/product.type";
+import { getProductsByCategory } from "@/actions/getProductsByCategory";
+import LoadingCategories from "../browse-by-category/loading-categories";
 
 export default function ExploreOurProductsSection() {
   const flashSaleEnd = new Date();
@@ -15,7 +17,19 @@ export default function ExploreOurProductsSection() {
 
   const exploreOurProductsEmblaRef = useRef<EmblaCarouselType | null>(null);
 
-  const slides = chunkArray(EXPLORE_OUR_PRODUCTS_DATA, 8);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getProductsByCategory({ categorySlug: "kitchen-accessories" })
+      .then((res) => setProducts(res.products))
+      .catch((err) => console.error(err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <LoadingCategories />;
+
+  const slides = chunkArray(products, 8);
 
   return (
     <section className="mx-auto mb-0 md:mb-5 md:py-16 pt-10 pb-5 container">
@@ -48,7 +62,7 @@ export default function ExploreOurProductsSection() {
                 verticalSpacing={20}
               >
                 {productsChunk.map((product, j) => (
-                  <ProductCard key={j} {...product} />
+                  <ProductCard key={j} product={product} />
                 ))}
               </SimpleGrid>
             </Carousel.Slide>

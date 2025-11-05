@@ -1,5 +1,5 @@
 import { Button, Flex, Group, Stack, Title } from "@mantine/core";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { EmblaCarouselType } from "embla-carousel";
 import { Carousel } from "@mantine/carousel";
 import { SectionHeader } from "@/components/common/section-header";
@@ -7,13 +7,27 @@ import { CarouselSection } from "@/components/common/carousel-section";
 import { CountdownTimer } from "@/components/common/countdown-timer";
 import { CarouselControls } from "@/components/common/carousel-controls";
 import { ProductCard } from "@/components/common/product-card";
-import { FLASH_SALES_PRODUCTS } from "@/contents";
+import type { Product } from "@/@types/product.type";
+import { getProductsByCategory } from "@/actions/getProductsByCategory";
+import LoadingCategories from "../browse-by-category/loading-categories";
 
 export default function FlashSalesSection() {
   const flashSaleEnd = new Date();
   flashSaleEnd.setDate(flashSaleEnd.getDate() + 3);
 
   const productEmblaRef = useRef<EmblaCarouselType | null>(null);
+
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getProductsByCategory({ categorySlug: "smartphones" })
+      .then((res) => setProducts(res.products))
+      .catch((err) => console.error(err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <LoadingCategories />;
 
   return (
     <section className="mx-auto py-10 md:py-16 container">
@@ -45,10 +59,10 @@ export default function FlashSalesSection() {
           slideSize={{ base: "45%", md: "30%", lg: "23%" }}
           slideGap={{ base: 10, md: 15, lg: 20 }}
           emblaRef={productEmblaRef}
-          slides={FLASH_SALES_PRODUCTS}
+          slides={products}
           renderItem={(product, i) => (
             <Carousel.Slide key={i}>
-              <ProductCard {...product} />
+              <ProductCard product={product} />
             </Carousel.Slide>
           )}
         />

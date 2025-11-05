@@ -1,17 +1,32 @@
 import { Group, Stack, Title } from "@mantine/core";
 import { SectionHeader } from "../../common/section-header";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { EmblaCarouselType } from "embla-carousel";
 import { CategoryCard } from "./category-card";
 import { Carousel } from "@mantine/carousel";
 import { CarouselControls } from "@/components/common/carousel-controls";
 import { CarouselSection } from "@/components/common/carousel-section";
-import { BROWSED_CATEGORIES_DATA } from "@/contents";
+import type { Category } from "@/@types/category.type";
+import { getAllCategories } from "@/actions/getCategories";
+import LoadingCategories from "./loading-categories";
+
 export default function BrowseByCategorySection() {
+  const categoryEmblaRef = useRef<EmblaCarouselType | null>(null);
+
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getAllCategories()
+      .then((res) => setCategories(res))
+      .catch((err) => console.error(err))
+      .finally(() => setLoading(false));
+  }, []);
+
   const flashSaleEnd = new Date();
   flashSaleEnd.setDate(flashSaleEnd.getDate() + 3);
 
-  const categoryEmblaRef = useRef<EmblaCarouselType | null>(null);
+  if (loading) return <LoadingCategories />;
 
   return (
     <section className="mx-auto py-10 md:py-16 container">
@@ -35,10 +50,10 @@ export default function BrowseByCategorySection() {
           slideSize={{ base: "40%", md: "20%", lg: "12%" }}
           slideGap={{ base: 10, md: 15, lg: 15 }}
           emblaRef={categoryEmblaRef}
-          slides={BROWSED_CATEGORIES_DATA}
+          slides={categories}
           renderItem={(category, i) => (
             <Carousel.Slide key={i}>
-              <CategoryCard {...category} />
+              <CategoryCard category={category} />
             </Carousel.Slide>
           )}
         />

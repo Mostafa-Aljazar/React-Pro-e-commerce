@@ -1,11 +1,26 @@
 import { Button, Group, SimpleGrid, Stack, Title } from "@mantine/core";
 import { SectionHeader } from "../../common/section-header";
 import { ProductCard } from "../../common/product-card";
-import { BEST_SELLING_PRODUCTS } from "@/contents";
+import { useEffect, useState } from "react";
+import type { Product } from "@/@types/product.type";
+import { getProductsByCategory } from "@/actions/getProductsByCategory";
+import LoadingCategories from "../browse-by-category/loading-categories";
 
 export default function BestSellingProductsSection() {
   const flashSaleEnd = new Date();
   flashSaleEnd.setDate(flashSaleEnd.getDate() + 3);
+
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getProductsByCategory({ categorySlug: "groceries" })
+      .then((res) => setProducts(res.products))
+      .catch((err) => console.error(err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <LoadingCategories />;
 
   return (
     <section className="mx-auto mb-2 md:mb-5 py-10 md:py-16 container">
@@ -42,8 +57,8 @@ export default function BestSellingProductsSection() {
           spacing={30}
           verticalSpacing={20}
         >
-          {BEST_SELLING_PRODUCTS.map((product, i) => (
-            <ProductCard key={i} {...product} />
+          {products.slice(0, 8).map((product, i) => (
+            <ProductCard key={i} product={product} />
           ))}
         </SimpleGrid>
       </Stack>
