@@ -1,15 +1,4 @@
 
-// // export interface Category {
-// //     name: string;
-// //     sub?: string[];
-// // };
-
-// export type ProductCategory = {
-//     slug: string;
-//     name: string;
-//     url: string;
-// };
-
 // Categories endpoint
 export type Category = {
     slug: CategorySlug;

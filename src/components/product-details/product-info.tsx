@@ -1,40 +1,23 @@
-import type { ProductDetails } from "@/app/product-details/page";
-import { cn } from "@/utils/cn";
-import {
-  Badge,
-  Button,
-  ColorSwatch,
-  Divider,
-  Group,
-  Text,
-  Title,
-} from "@mantine/core";
+import type { Product } from "@/@types/product.type";
+import { Badge, Divider, Group, Text, Title } from "@mantine/core";
 import { Star } from "lucide-react";
-import { type Dispatch, type SetStateAction } from "react";
 
-export default function ProductInfo({
-  product,
-  selectedColorIndex,
-  handleColorSelect,
-  setSelectedSize,
-  selectedSize,
-}: {
-  product: ProductDetails;
-  selectedColorIndex: number;
-  selectedSize: string;
-  handleColorSelect: (index: number) => void;
-  setSelectedSize: Dispatch<SetStateAction<string>>;
-}) {
+interface ProductInfoProps {
+  product: Product;
+}
+
+export default function ProductInfo({ product }: ProductInfoProps) {
   return (
     <>
       <Title order={2} fw={600} fz={24}>
-        {product.name}
+        {product.title}
       </Title>
 
-      <Group gap="xs" align="center">
+      <Group align="center" gap="xs" my={8}>
         <Group gap={2}>
           {[...Array(5)].map((_, i) => (
             <Star
+              key={i}
               size={20}
               strokeWidth={1.25}
               stroke="#FFAD33"
@@ -42,79 +25,25 @@ export default function ProductInfo({
             />
           ))}
         </Group>
+
         <Text c="gray" fz="sm">
-          ({product.reviews} Reviews)
+          ({product.reviews.length} Reviews)
         </Text>
+
         <Divider orientation="vertical" />
-        <Badge color={product.inStock ? "green" : "red"} variant="light">
-          {product.inStock ? "In Stock" : "Out of Stock"}
+
+        <Badge color={product.stock > 0 ? "green" : "red"} variant="light">
+          {product.stock > 0 ? "In Stock" : "Out of Stock"}
         </Badge>
       </Group>
 
-      <Group align="baseline" gap="xs">
-        <Text fz={24} fw={500} c="black">
-          ${product.price.toFixed(2)}
-        </Text>
-      </Group>
-
-      <Text c="black" fz="sm" fw={400} lh={1.6}>
-        {product.description}
+      <Text fz={24} fw={500} c="black" my={4}>
+        ${product.price.toFixed(2)}
       </Text>
 
-      <Divider my="sm" />
-
-      <Group align="center" gap="md">
-        <Text fw={500}>Colours:</Text>
-        <Group gap="xs">
-          {product.variants.map((variant, i) => (
-            <ColorSwatch
-              key={i}
-              color={variant.color}
-              size={20}
-              radius="xl"
-              style={{
-                cursor: "pointer",
-                border:
-                  selectedColorIndex === i
-                    ? "3px solid #000"
-                    : "2px solid #fff",
-                boxShadow:
-                  selectedColorIndex === i
-                    ? "0 0 0 2px #fff"
-                    : "0 0 0 1px #ddd",
-                transition: "all 0.2s",
-              }}
-              onClick={() => handleColorSelect(i)}
-            />
-          ))}
-        </Group>
-      </Group>
-
-      <Group align="center" gap="md">
-        <Text fw={500}>Size:</Text>
-        <Group gap="xs">
-          {product.sizes.map((size) => (
-            <Button
-              key={size}
-              radius="sm"
-              size="sm"
-              fw={500}
-              w={30}
-              h={30}
-              p={0}
-              onClick={() => setSelectedSize(size)}
-              className={cn(
-                selectedSize === size
-                  ? "text-white"
-                  : "!text-black !border !border-gray-200",
-                selectedSize === size ? "!bg-red-500" : "!bg-white"
-              )}
-            >
-              {size}
-            </Button>
-          ))}
-        </Group>
-      </Group>
+      <Text c="black" fz="sm" fw={400} lh={1.6} mb="md">
+        {product.description}
+      </Text>
     </>
   );
 }

@@ -1,5 +1,4 @@
 import type { Product } from "@/@types/product.type";
-import { cn } from "@/utils/cn";
 import {
   Card,
   Image,

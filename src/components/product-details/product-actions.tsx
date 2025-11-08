@@ -1,7 +1,16 @@
-import type { ProductDetails } from "@/app/product-details/page";
+import type { Product } from "@/@types/product.type";
 import { ActionIcon, Button, Group, NumberInput } from "@mantine/core";
 import { Heart } from "lucide-react";
-import { type Dispatch, type SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
+
+interface ProductActionsProps {
+  quantity: number;
+  setQuantity: Dispatch<SetStateAction<number>>;
+  handleAddToCart: () => void;
+  isWishlisted: boolean;
+  product: Product & { stock: number }; // reflect API stock
+  handleWishlist: () => void;
+}
 
 export default function ProductActions({
   quantity,
@@ -10,24 +19,18 @@ export default function ProductActions({
   isWishlisted,
   product,
   handleWishlist,
-}: {
-  quantity: number;
-  setQuantity: Dispatch<SetStateAction<number>>;
-  handleAddToCart: () => void;
-  isWishlisted: boolean;
-  product: ProductDetails;
-  handleWishlist: () => void;
-}) {
+}: ProductActionsProps) {
+  const inStock = product.stock > 0;
+
   return (
-    <Group align="center" mt="md" gap={10}>
+    <Group align="center" mt="md" gap="sm" wrap="nowrap">
       <NumberInput
         value={quantity}
         onChange={(val) => setQuantity(Number(val) || 1)}
         min={1}
         max={99}
-        w={130}
+        w={100}
         radius="sm"
-        fw={500}
         styles={{
           input: {
             textAlign: "center",
@@ -40,18 +43,16 @@ export default function ProductActions({
       <Button
         radius="sm"
         fw={500}
-        className="!bg-red-600 !hover:bg-red-700 w-full"
+        className="flex-1 !bg-red-600 !hover:bg-red-700"
         onClick={handleAddToCart}
-        disabled={!product.inStock}
-        flex={1}
+        disabled={!inStock}
       >
-        {product.inStock ? "Buy Now" : "Out of Stock"}
+        {inStock ? "Buy Now" : "Out of Stock"}
       </Button>
 
       <ActionIcon
         size={42}
         radius="sm"
-        fw={500}
         variant="outline"
         color={isWishlisted ? "red" : "gray"}
         onClick={handleWishlist}

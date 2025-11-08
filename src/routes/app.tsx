@@ -22,7 +22,7 @@ export default function App() {
           <Route path={PAGE_ROUTES.CART} element={<CartPage />} />
           <Route path={PAGE_ROUTES.CHECKOUT} element={<CheckoutPage />} />
           <Route
-            path={PAGE_ROUTES.PRODUCT_DETAILS}
+            path={`${PAGE_ROUTES.PRODUCT_DETAILS}/:id`}
             element={<ProductDetailsPage />}
           />
           <Route element={<AuthLayout />}>
