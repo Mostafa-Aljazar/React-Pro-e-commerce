@@ -8,7 +8,7 @@ export default function HeroSection() {
     <section>
       <Box className="grid grid-cols-1 md:!grid-cols-[260px_1fr] !mx-auto max-w-full">
         <aside className="hidden md:block border-gray-200 border-r">
-          <Category_List />
+          <Category_List destination="desktop" />
         </aside>
 
         <Stack

@@ -12,6 +12,8 @@ import ProductActions from "@/components/product-details/product-actions";
 import DeliveryInfo from "@/components/product-details/delivery-info";
 import { ProductLoading } from "@/components/product-details/product-loading";
 import { ProductNotFound } from "@/components/product-details/product-not-found";
+import { useCartStore } from "@/store/cart-store";
+import { useFavoriteStore } from "@/store/favorites-store";
 
 export default function ProductPage() {
   const { id } = useParams<{ id: string }>();
@@ -20,7 +22,11 @@ export default function ProductPage() {
   const [mainImage, setMainImage] = useState("");
   const [selectedThumbnailIndex, setSelectedThumbnailIndex] = useState(0);
   const [selectedQuantity, setSelectedQuantity] = useState(1);
+
+  const { favorites, addToFavorites, removeFromFavorites } = useFavoriteStore();
   const [isWishlisted, setIsWishlisted] = useState(false);
+
+  const addToCart = useCartStore((state) => state.addToCart);
 
   useEffect(() => {
     if (!id) return;
@@ -33,6 +39,12 @@ export default function ProductPage() {
       .finally(() => setLoading(false));
   }, [id]);
 
+  useEffect(() => {
+    if (product) {
+      setIsWishlisted(favorites.some((p) => p.id === product.id));
+    }
+  }, [product, favorites]);
+
   if (loading) return <ProductLoading />;
   if (!product) return <ProductNotFound />;
 
@@ -42,6 +54,9 @@ export default function ProductPage() {
   };
 
   const handleAddToCart = () => {
+    if (!product) return;
+    addToCart(product, selectedQuantity);
+
     notifications.show({
       title: "Added to Cart!",
       message: `${selectedQuantity} × ${product.title}`,
@@ -52,14 +67,29 @@ export default function ProductPage() {
   };
 
   const handleWishlist = () => {
+    if (!product) return;
+
+    if (isWishlisted) {
+      removeFromFavorites(product.id);
+      notifications.show({
+        title: "Removed from Wishlist",
+        message: product.title,
+        color: "gray",
+        icon: <Heart size={18} />,
+        autoClose: 2000,
+      });
+    } else {
+      addToFavorites(product);
+      notifications.show({
+        title: "Added to Wishlist!",
+        message: product.title,
+        color: "pink",
+        icon: <Heart size={18} fill="red" />,
+        autoClose: 2000,
+      });
+    }
+
     setIsWishlisted(!isWishlisted);
-    notifications.show({
-      title: isWishlisted ? "Removed from Wishlist" : "Added to Wishlist!",
-      message: product.title,
-      color: isWishlisted ? "gray" : "pink",
-      icon: <Heart size={18} fill={isWishlisted ? "none" : "red"} />,
-      autoClose: 2000,
-    });
   };
 
   return (

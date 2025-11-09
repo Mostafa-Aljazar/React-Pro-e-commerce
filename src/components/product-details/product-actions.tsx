@@ -26,8 +26,8 @@ export default function ProductActions({
     <Group align="center" mt="md" gap="sm" wrap="nowrap">
       <NumberInput
         value={quantity}
-        onChange={(val) => setQuantity(Number(val) || 1)}
-        min={1}
+        onChange={(val) => setQuantity(Number(val) || 0)}
+        min={0}
         max={99}
         w={100}
         radius="sm"

@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Container,
   TextInput,
@@ -6,16 +6,22 @@ import {
   Box,
   ActionIcon,
   Flex,
+  Text,
+  Center,
 } from "@mantine/core";
 import { Heart, Search, ShoppingCart } from "lucide-react";
-import { PAGE_ROUTES } from "@/constants/routes";
+import { PAGE_ROUTES, PAGES_LINKS } from "@/constants/routes";
 import { cn } from "@/utils/cn";
-import { PAGES_LINKS } from "@/contents";
 import Header_Drawer from "./header-drawer";
 import Language_Switcher from "./language-switcher";
+import { useFavoriteStore } from "@/store/favorites-store";
+import { useCartStore } from "@/store/cart-store";
 
 export default function Header() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const favorites = useFavoriteStore((state) => state.favorites);
+  const cartItems = useCartStore((state) => state.items);
 
   return (
     <header className="bg-white border-b border-b-gray-300 w-full">
@@ -82,13 +88,59 @@ export default function Header() {
             }}
           />
 
-          <ActionIcon variant="transparent">
-            <Heart size={24} strokeWidth={1.5} className="text-black" />
-          </ActionIcon>
+          <Box pos="relative" display="inline-block">
+            <ActionIcon variant="transparent">
+              <Heart size={24} strokeWidth={1.5} className="text-black" />
+            </ActionIcon>
 
-          <ActionIcon variant="transparent">
-            <ShoppingCart size={24} strokeWidth={1.5} className="text-black" />
-          </ActionIcon>
+            {favorites.length > 0 && (
+              <Center
+                pos="absolute"
+                top={-4}
+                right={-4}
+                w={18}
+                h={18}
+                bg="red"
+                className="rounded-xl"
+              >
+                <Text fz={10} c="white" fw={700}>
+                  {favorites.length}
+                </Text>
+              </Center>
+            )}
+          </Box>
+
+          <Box
+            pos="relative"
+            display="inline-block"
+            onClick={() => {
+              navigate(PAGE_ROUTES.CART);
+            }}
+          >
+            <ActionIcon variant="transparent">
+              <ShoppingCart
+                size={24}
+                strokeWidth={1.5}
+                className="text-black"
+              />
+            </ActionIcon>
+
+            {cartItems.length > 0 && (
+              <Center
+                pos="absolute"
+                top={-4}
+                right={-4}
+                w={18}
+                h={18}
+                bg="red"
+                className="rounded-xl"
+              >
+                <Text fz={10} c="white" fw={700}>
+                  {cartItems.length}
+                </Text>
+              </Center>
+            )}
+          </Box>
 
           <Header_Drawer />
         </Group>

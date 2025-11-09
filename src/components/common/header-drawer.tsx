@@ -1,4 +1,4 @@
-import { PAGES_LINKS } from "@/contents";
+import { PAGES_LINKS } from "@/constants/routes";
 import { cn } from "@/utils/cn";
 import {
   ActionIcon,

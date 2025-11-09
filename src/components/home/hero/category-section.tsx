@@ -56,7 +56,7 @@ export default function CategorySection() {
         size="80%"
         transitionProps={{ duration: 300 }}
       >
-        <Category_List />
+        <Category_List destination="mobile" />
       </Drawer>
     </>
   );

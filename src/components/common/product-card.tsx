@@ -1,4 +1,5 @@
 import type { Product } from "@/@types/product.type";
+import { PAGE_ROUTES } from "@/constants/routes";
 import {
   Card,
   Image,
@@ -11,6 +12,7 @@ import {
   ActionIcon,
 } from "@mantine/core";
 import { Eye, Heart } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export interface ProductCardProps {
   product: Product;
@@ -20,6 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const isNew = product.reviews.length === 0;
   const discount = product.discountPercentage;
 
+  const navigate = useNavigate();
   return (
     <Card
       shadow="xs"
@@ -36,7 +39,6 @@ export function ProductCard({ product }: ProductCardProps) {
           className="p-10 aspect-square group-hover:scale-105 transition-transform"
         />
 
-        {/* Discount or New badges */}
         {(discount || isNew) && (
           <Group gap="xs" pos="absolute" top={8} left={8}>
             {discount > 0 && (
@@ -57,7 +59,6 @@ export function ProductCard({ product }: ProductCardProps) {
           </Group>
         )}
 
-        {/* Action buttons */}
         <Stack gap={8} pos="absolute" top={12} right={12}>
           <ActionIcon
             variant="filled"
@@ -77,7 +78,6 @@ export function ProductCard({ product }: ProductCardProps) {
           </ActionIcon>
         </Stack>
 
-        {/* Add to Cart button */}
         <Button
           fullWidth
           radius={0}
@@ -87,12 +87,14 @@ export function ProductCard({ product }: ProductCardProps) {
           left={0}
           right={0}
           className="!bg-black opacity-0 group-hover:opacity-100 !font-light transition-opacity"
+          onClick={() =>
+            navigate(`${PAGE_ROUTES.PRODUCT_DETAILS({ id: product.id })}`)
+          }
         >
           Add To Cart
         </Button>
       </Box>
 
-      {/* Product info */}
       <Stack gap={4} p="md">
         <Text
           fw={{ base: 600, md: 700 }}

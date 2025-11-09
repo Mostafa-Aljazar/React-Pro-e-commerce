@@ -14,7 +14,6 @@ type CartStore = {
     updateQuantity: (id: number, quantity: number) => void;
     clearCart: () => void;
     totalItems: number;
-    totalPrice: number;
 };
 
 export const useCartStore = create<CartStore>()(
@@ -23,17 +22,19 @@ export const useCartStore = create<CartStore>()(
             items: [],
 
             addToCart: (product, quantity = 1) => {
+                const price = (product.price); // ensure 2 decimal places
                 const existing = get().items.find(i => i.product.id === product.id);
+
                 if (existing) {
                     set({
                         items: get().items.map(i =>
                             i.product.id === product.id
-                                ? { ...i, quantity: i.quantity + quantity }
+                                ? { ...i, quantity: i.quantity + quantity, product: { ...i.product, price } }
                                 : i
                         ),
                     });
                 } else {
-                    set({ items: [...get().items, { product, quantity }] });
+                    set({ items: [...get().items, { product: { ...product, price }, quantity }] });
                 }
             },
 
@@ -56,15 +57,10 @@ export const useCartStore = create<CartStore>()(
                 return get().items.reduce((sum, i) => sum + i.quantity, 0);
             },
 
-            get totalPrice() {
-                return get().items.reduce(
-                    (sum, i) => sum + i.product.price * i.quantity,
-                    0
-                );
-            },
+
         }),
         {
-            name: "cart-storage", // localStorage key
+            name: "cart-storage",
         }
     )
 );
